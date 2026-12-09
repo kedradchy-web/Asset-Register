@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sriracha Smart Asset</title>
+  <style>
+    :root{--navy:#173b65;--blue:#2878c7;--bg:#f4f7fb;--text:#1f2937;--muted:#64748b;--line:#e5eaf1;--green:#159b78;--amber:#c58a25;--red:#d45151}
+    *{box-sizing:border-box}body{margin:0;font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+    .app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#fff;padding:22px 14px;flex-shrink:0}
+    .brand{font-size:18px;font-weight:800;line-height:1.35;padding:4px 10px 22px}.brand small{display:block;font-size:11px;color:#c8d9eb;font-weight:400;margin-top:5px}
+    .nav button{width:100%;border:0;background:transparent;color:#dce8f5;text-align:left;padding:12px;border-radius:9px;margin:3px 0;cursor:pointer;font:inherit;font-size:14px}
+    .nav button.active,.nav button:hover{background:#2b5682;color:#fff}.main{flex:1;min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+    .topbar strong{font-size:15px}.content{padding:26px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.pagehead h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #1c355008}
+    .metric-label{font-size:12px;color:var(--muted)}.metric{font-size:25px;font-weight:800;margin-top:9px}.metric-note{font-size:11px;color:var(--muted);margin-top:5px}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.btn{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-size:13px;cursor:pointer;background:var(--blue);color:#fff;font-weight:700}.btn.secondary{background:#eaf1f8;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+    input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d7e0ea;border-radius:8px;font:inherit;font-size:13px;background:#fff;color:var(--text)}label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}.field{margin-bottom:13px}
+    .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{width:100%;border-collapse:collapse;min-width:850px}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{background:#f7f9fc;color:#53657a;font-weight:800}td.num,th.num{text-align:right}.empty{text-align:center;color:var(--muted);padding:35px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:30px;font-size:11px;background:#e8f5ef;color:#14815f}.muted{color:var(--muted)}.section{margin-top:18px}.section h3{font-size:15px;margin:0 0 12px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#10243c80;display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}.modalbox{background:#fff;border-radius:16px;padding:22px;width:min(850px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{font-size:18px;margin:0}.close{border:0;background:#eef2f6;border-radius:8px;padding:7px 11px;cursor:pointer}
+    .notice{background:#fff8e8;border:1px solid #f1dfb6;color:#795a1e;border-radius:10px;padding:12px;font-size:12px;line-height:1.6}.toast{position:fixed;right:20px;bottom:20px;background:#163b65;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 25px #0002;z-index:30;font-size:13px}
+    .chartbars{display:flex;gap:10px;align-items:end;height:160px;padding:10px 5px 0}.baritem{flex:1;text-align:center;font-size:10px;color:var(--muted)}.bar{background:#76a9dc;border-radius:6px 6px 0 0;min-height:3px;margin:0 auto 6px;max-width:52px}
+    @media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:210px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.topbar{height:52px;padding:0 15px}.content{padding:17px 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px}.metric{font-size:19px}.pagehead{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.pagehead h1{font-size:20px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Sriracha Smart Asset<small>ระบบทะเบียนและค่าเสื่อมราคาครุภัณฑ์</small></div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">▦ ภาพรวม Dashboard</button>
+      <button data-page="assets" onclick="showPage('assets',this)">▤ ทะเบียนครุภัณฑ์</button>
+      <button data-page="calculate" onclick="showPage('calculate',this)">▣ คำนวณค่าเสื่อม</button>
+      <button data-page="reports" onclick="showPage('reports',this)">▥ รายงานประจำปี</button>
+      <button data-page="history" onclick="showPage('history',this)">◷ ประวัติการทำงาน</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar"><strong>สำนักงานสาธารณสุขอำเภอศรีราชา</strong><span class="muted" style="font-size:12px">Asset Depreciation Calculator</span></header>
+    <div class="content">
+      <section id="page-dashboard">
+        <div class="pagehead"><div><h1>ภาพรวมครุภัณฑ์</h1><div class="sub">สรุปมูลค่าสินทรัพย์และค่าเสื่อมราคา</div></div><button class="btn secondary" onclick="loadAll()">↻ รีเฟรชข้อมูล</button></div>
+        <div class="grid">
+          <div class="card"><div class="metric-label">จำนวนครุภัณฑ์</div><div class="metric" id="m-count">0</div><div class="metric-note">รายการที่ยังไม่จำหน่าย</div></div>
+          <div class="card"><div class="metric-label">ราคาทุนรวม</div><div class="metric" id="m-cost">0</div><div class="metric-note">บาท</div></div>
+          <div class="card"><div class="metric-label">ค่าเสื่อมราคาสะสม</div><div class="metric" id="m-acc">0</div><div class="metric-note">อ้างอิงรอบที่ประมวลผลล่าสุด</div></div>
+          <div class="card"><div class="metric-label">มูลค่าสุทธิคงเหลือ</div><div class="metric" id="m-net">0</div><div class="metric-note">บาท</div></div>
+        </div>
+        <div class="section card"><h3>มูลค่าทุนแยกตามประเภทครุภัณฑ์</h3><div id="category-chart" class="chartbars"></div></div>
+        <div class="section notice">โปรดตรวจสอบนโยบายบัญชี อายุการใช้งาน วันที่เริ่มคิดค่าเสื่อม และวิธีปัดเศษกับผู้รับผิดชอบก่อนนำผลไปใช้เป็นรายงานทางราชการ</div>
+      </section>
+
+      <section id="page-assets" class="hidden">
+        <div class="pagehead"><div><h1>ทะเบียนครุภัณฑ์</h1><div class="sub">จัดการข้อมูลสินทรัพย์ถาวร</div></div><button class="btn" onclick="openAssetModal()">＋ เพิ่มครุภัณฑ์</button></div>
+        <div class="toolbar"><input id="asset-search" style="max-width:320px" placeholder="ค้นหารหัส ชื่อ หรือประเภท..." oninput="renderAssets()"><button class="btn secondary" onclick="downloadAssetsCsv()">ส่งออก CSV</button></div>
+        <div class="tablewrap"><table><thead><tr><th>รหัส</th><th>ชื่อครุภัณฑ์</th><th>ประเภท</th><th class="num">ราคาทุน</th><th class="num">อายุ (ปี)</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="asset-tbody"></tbody></table></div>
+      </section>
+
+      <section id="page-calculate" class="hidden">
+        <div class="pagehead"><div><h1>คำนวณค่าเสื่อมราคา</h1><div class="sub">ทดลองคำนวณและบันทึกผลประจำปีงบประมาณ</div></div></div>
+        <div class="card">
+          <div class="toolbar" style="align-items:end">
+            <div style="width:180px"><label>ปีงบประมาณ (พ.ศ.)</label><input id="calc-year" type="number" value="2570"></div>
+            <button class="btn secondary" onclick="previewDepreciation()">ทดลองคำนวณ</button>
+            <button class="btn" onclick="runDepreciation()">บันทึกผลประมวลผลประจำปี</button>
+          </div>
+          <div class="notice">ระบบคำนวณแบบเส้นตรงรายเดือน โดยอิงเดือนเริ่มคิดค่าเสื่อมจาก Settings และปีงบประมาณ ต.ค.–ก.ย. โปรดตรวจสอบกติกาของหน่วยงานก่อนใช้จริง</div>
+          <div id="calc-summary" class="section"></div>
+          <div class="tablewrap section"><table><thead><tr><th>รหัส</th><th>ชื่อครุภัณฑ์</th><th class="num">เดือน</th><th class="num">ค่าเสื่อมปีนี้</th><th class="num">ค่าเสื่อมสะสม</th><th class="num">มูลค่าสุทธิ</th><th>หมายเหตุ</th></tr></thead><tbody id="calc-tbody"><tr><td colspan="7" class="empty">เลือกทดลองคำนวณเพื่อแสดงผล</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="page-reports" class="hidden">
+        <div class="pagehead"><div><h1>รายงานค่าเสื่อมราคา</h1><div class="sub">รายงานผลการคำนวณที่บันทึกไว้</div></div></div>
+        <div class="card">
+          <div class="toolbar" style="align-items:end"><div style="width:180px"><label>ปีงบประมาณ (พ.ศ.)</label><input id="report-year" type="number" value="2570"></div><button class="btn" onclick="loadReport()">แสดงรายงาน</button><button class="btn secondary" onclick="downloadReportCsv()">ส่งออก CSV</button></div>
+          <div id="report-summary"></div>
+          <div class="tablewrap section"><table><thead><tr><th>รหัส</th><th>ชื่อครุภัณฑ์</th><th class="num">ราคาทุน</th><th class="num">ค่าเสื่อมปีนี้</th><th class="num">ค่าเสื่อมสะสม</th><th class="num">มูลค่าสุทธิ</th></tr></thead><tbody id="report-tbody"><tr><td colspan="6" class="empty">เลือกปีและกดแสดงรายงาน</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="page-history" class="hidden">
+        <div class="pagehead"><div><h1>ประวัติการทำงาน</h1><div class="sub">ประวัติการเพิ่ม แก้ไข ลบ และประมวลผล</div></div><button class="btn secondary" onclick="loadHistory()">↻ รีเฟรช</button></div>
+        <div class="tablewrap"><table><thead><tr><th>วันเวลา</th><th>ผู้ใช้งาน</th><th>กิจกรรม</th><th>รายการ</th><th>รายละเอียด</th></tr></thead><tbody id="history-tbody"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="asset-modal" class="modal hidden">
+  <div class="modalbox">
+    <div class="modalhead"><h2 id="modal-title">เพิ่มครุภัณฑ์</h2><button class="close" onclick="closeAssetModal()">✕</button></div>
+    <form id="asset-form" onsubmit="submitAsset(event)">
+      <input type="hidden" id="f-assetId">
+      <div class="formgrid">
+        <div class="field"><label>รหัสครุภัณฑ์ *</label><input id="f-assetCode" required></div>
+        <div class="field"><label>ชื่อครุภัณฑ์ *</label><input id="f-assetName" required></div>
+        <div class="field"><label>ประเภท</label><input id="f-category" placeholder="เช่น คอมพิวเตอร์"></div>
+        <div class="field"><label>ยี่ห้อ / รุ่น</label><input id="f-brandModel"></div>
+        <div class="field"><label>Serial Number</label><input id="f-serialNo"></div>
+        <div class="field"><label>วันที่ได้มา *</label><input id="f-acquisitionDate" type="date" required></div>
+        <div class="field"><label>วันที่เริ่มคิดค่าเสื่อม *</label><input id="f-depreciationStartDate" type="date" required></div>
+        <div class="field"><label>ราคาทุน (บาท) *</label><input id="f-cost" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label>มูลค่าคงเหลือ (บาท)</label><input id="f-residualValue" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>อายุการใช้งาน (ปี) *</label><input id="f-usefulLifeYears" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label>หน่วยงาน</label><input id="f-department"></div>
+        <div class="field"><label>สถานที่ตั้ง</label><input id="f-location"></div>
+        <div class="field"><label>ผู้รับผิดชอบ</label><input id="f-responsiblePerson"></div>
+        <div class="field"><label>สถานะ</label><select id="f-status"><option>ใช้งานปกติ</option><option>ชำรุด</option><option>รอซ่อม</option><option>จำหน่ายแล้ว</option></select></div>
+        <div class="field"><label>หมายเหตุ</label><input id="f-notes"></div>
+      </div>
+      <div class="toolbar" style="justify-content:flex-end;margin-top:12px"><button type="button" class="btn secondary" onclick="closeAssetModal()">ยกเลิก</button><button class="btn" type="submit">บันทึกข้อมูล</button></div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  let assets=[], previewRows=[], reportRows=[];
+  const $ = id => document.getElementById(id);
+  const money = n => Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+  function setBusy(busy){document.querySelectorAll('button').forEach(b=>b.disabled=busy)}
+  function callServer(fn,args,success){
+    if(!window.google?.script?.run){toast('ไม่พบการเชื่อมต่อ Google Apps Script กรุณาเปิดผ่าน URL Web app ของ GAS');return}
+    setBusy(true);
+    google.script.run.withSuccessHandler(result=>{setBusy(false);success(result)}).withFailureHandler(e=>{setBusy(false);toast(e?.message||String(e))})[fn](...(args||[]));
+  }
+  function showPage(page,btn){
+    document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));
+    $('page-'+page).classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+    if(btn)btn.classList.add('active');
+    if(page==='history')loadHistory();
+    if(page==='reports')loadReport();
+  }
+  function loadAll(){
+    callServer('getInitialData',[],data=>{
+      assets=data.assets||[]; renderAssets(); renderDashboard(data.dashboard||{});
+      if(data.currentFiscalYear){$('calc-year').value=data.currentFiscalYear;$('report-year').value=data.currentFiscalYear}
+      toast('โหลดข้อมูลเรียบร้อย');
+    });
+  }
+  function renderDashboard(d){
+    $('m-count').textContent=Number(d.assetCount||0).toLocaleString('th-TH');
+    $('m-cost').textContent=money(d.totalCost);
+    $('m-acc').textContent=money(d.accumulatedDepreciation);
+    $('m-net').textContent=money(d.netBookValue);
+    const cats=d.byCategory||[], max=Math.max(1,...cats.map(x=>x.value));
+    $('category-chart').innerHTML=cats.length?cats.map(x=>`<div class="baritem"><div class="bar" style="height:${Math.max(4,x.value/max*125)}px"></div>${esc(x.label)}<br>${money(x.value)}</div>`).join(''):'<div class="empty">ยังไม่มีข้อมูลครุภัณฑ์</div>';
+  }
+  function renderAssets(){
+    const q=($('asset-search')?.value||'').toLowerCase();
+    const rows=assets.filter(a=>[a.assetCode,a.assetName,a.category].join(' ').toLowerCase().includes(q));
+    $('asset-tbody').innerHTML=rows.length?rows.map(a=>`<tr>
+      <td>${esc(a.assetCode)}</td><td>${esc(a.assetName)}</td><td>${esc(a.category)}</td>
+      <td class="num">${money(a.cost)}</td><td class="num">${esc(a.usefulLifeYears)}</td><td><span class="pill">${esc(a.status)}</span></td>
+      <td><button class="btn secondary" onclick="editAsset('${esc(a.assetId)}')">แก้ไข</button> <button class="btn danger" onclick="removeAsset('${esc(a.assetId)}')">ลบ</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">ไม่พบข้อมูล</td></tr>';
+  }
+  function openAssetModal(a){
+    $('asset-form').reset();$('f-assetId').value='';$('f-residualValue').value='0';$('f-status').value='ใช้งานปกติ';
+    $('modal-title').textContent=a?'แก้ไขครุภัณฑ์':'เพิ่มครุภัณฑ์';
+    if(a) Object.keys(a).forEach(k=>{const el=$('f-'+k);if(el)el.value=a[k]??''});
+    $('asset-modal').classList.remove('hidden');
+  }
+  function closeAssetModal(){$('asset-modal').classList.add('hidden')}
+  function editAsset(id){const a=assets.find(x=>x.assetId===id);if(a)openAssetModal(a)}
+  function submitAsset(e){
+    e.preventDefault();const ids=['assetId','assetCode','assetName','category','brandModel','serialNo','acquisitionDate','depreciationStartDate','cost','residualValue','usefulLifeYears','department','location','responsiblePerson','status','notes'];
+    const p={};ids.forEach(k=>p[k]=$('f-'+k).value);
+    callServer('saveAsset',[p],r=>{closeAssetModal();toast(r.message);loadAll()});
+  }
+  function removeAsset(id){if(!confirm('ยืนยันลบทะเบียนครุภัณฑ์นี้?'))return;callServer('deleteAsset',[id],()=>{toast('ลบข้อมูลแล้ว');loadAll()})}
+  function previewDepreciation(){
+    const fy=Number($('calc-year').value);if(!fy)return toast('กรุณาระบุปีงบประมาณ');
+    callServer('calculatePreview',[fy],rows=>{
+      previewRows=rows;renderCalcRows(rows);
+      const total=rows.reduce((s,r)=>s+Number(r.currentYearDepreciation||0),0);
+      $('calc-summary').innerHTML=`<div class="grid"><div class="card"><div class="metric-label">จำนวนรายการ</div><div class="metric">${rows.length}</div></div><div class="card"><div class="metric-label">ค่าเสื่อมปีนี้รวม</div><div class="metric">${money(total)}</div></div></div>`;
+      toast('ทดลองคำนวณเรียบร้อย');
+    });
+  }
+  function renderCalcRows(rows){
+    $('calc-tbody').innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.assetCode)}</td><td>${esc(r.assetName)}</td><td class="num">${r.monthsInFiscalYear}</td><td class="num">${money(r.currentYearDepreciation)}</td><td class="num">${money(r.accumulatedDepreciation)}</td><td class="num">${money(r.netBookValue)}</td><td>${esc(r.warning||'ปกติ')}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">ไม่มีข้อมูลสำหรับประมวลผล</td></tr>';
+  }
+  function runDepreciation(){
+    const fy=Number($('calc-year').value);if(!previewRows.length)return toast('กรุณาทดลองคำนวณก่อน');
+    if(!confirm('ยืนยันบันทึกผลค่าเสื่อมราคาปีงบประมาณ '+fy+'? การประมวลผลซ้ำจะปรับปรุงผลของปีและรายการเดิม'))return;
+    callServer('runAnnualDepreciation',[fy],r=>{toast(`บันทึกผลแล้ว ${r.total} รายการ`);loadAll()});
+  }
+  function loadReport(){
+    const fy=Number($('report-year').value||$('calc-year').value);
+    callServer('getAnnualReport',[fy],r=>{
+      reportRows=r.rows||[];const t=r.totals||{};
+      $('report-summary').innerHTML=`<div class="grid"><div class="card"><div class="metric-label">ราคาทุน</div><div class="metric">${money(t.cost)}</div></div><div class="card"><div class="metric-label">ค่าเสื่อมปีนี้</div><div class="metric">${money(t.current)}</div></div><div class="card"><div class="metric-label">ค่าเสื่อมสะสม</div><div class="metric">${money(t.accumulated)}</div></div><div class="card"><div class="metric-label">มูลค่าสุทธิ</div><div class="metric">${money(t.net)}</div></div></div>`;
+      $('report-tbody').innerHTML=reportRows.length?reportRows.map(x=>`<tr><td>${esc(x.assetCode)}</td><td>${esc(x.assetName)}</td><td class="num">${money(x.cost)}</td><td class="num">${money(x.currentYearDepreciation)}</td><td class="num">${money(x.accumulatedDepreciation)}</td><td class="num">${money(x.netBookValue)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">ยังไม่มีผลประมวลผลปีนี้</td></tr>';
+    });
+  }
+  function csvDownload(filename,rows){
+    if(!rows.length)return toast('ไม่มีข้อมูลสำหรับส่งออก');
+    const keys=Object.keys(rows[0]);const csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');
+    const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function downloadAssetsCsv(){csvDownload('ทะเบียนครุภัณฑ์.csv',assets)}
+  function downloadReportCsv(){csvDownload('รายงานค่าเสื่อมปี'+$('report-year').value+'.csv',reportRows)}
+  function loadHistory(){
+    callServer('getAuditLogs',[],rows=>{
+      $('history-tbody').innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.timestamp)}</td><td>${esc(r.user)}</td><td>${esc(r.action)}</td><td>${esc(r.entity)} ${esc(r.entityId)}</td><td>${esc(r.details)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ยังไม่มีประวัติ</td></tr>';
+    });
+  }
+  (function setupLocalBridge(){
+    const BRIDGE_KEY='sriracha-gas-bridge-v1';
+    if(window.parent===window)return;
+    const reply=(source,payload)=>{try{source.postMessage({bridge:BRIDGE_KEY,...payload},'*')}catch(e){}};
+    window.addEventListener('message',e=>{
+      const d=e.data||{};
+      if(d.bridge!==BRIDGE_KEY||!d.requestId||!d.fn||!e.source)return;
+      try{
+        const runner=google.script.run
+          .withSuccessHandler(data=>reply(e.source,{requestId:d.requestId,ok:true,data}))
+          .withFailureHandler(err=>reply(e.source,{requestId:d.requestId,ok:false,error:err?.message||String(err)}));
+        if(typeof runner[d.fn]!=='function')throw new Error('ไม่พบฟังก์ชัน '+d.fn);
+        runner[d.fn](...(Array.isArray(d.args)?d.args:[]));
+      }catch(err){reply(e.source,{requestId:d.requestId,ok:false,error:err?.message||String(err)})}
+    });
+    window.parent.postMessage({bridge:BRIDGE_KEY,type:'ready'},'*');
+  })();
+  loadAll();
+</script>
+</body>
+</html>
